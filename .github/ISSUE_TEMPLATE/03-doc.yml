@@ -1,0 +1,54 @@
+name: "📚 文档 / 资料索引"
+description: "登记制度、模板、报表与常用工具链接"
+title: "[资料] "
+labels: ["module/doc"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: 资料名称
+      placeholder: 例如：差旅报销管理制度
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - 制度规范
+        - 模板
+        - 合同 / 协议
+        - 报表
+        - 工具 / 系统
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 访问链接
+      description: 完整 URL 或仓库内相对路径
+      placeholder: https://... 或 docs/xxx.md
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: 维护责任人
+    validations:
+      required: false
+  - type: input
+    id: updated
+    attributes:
+      label: 版本 / 更新日期
+      placeholder: v1.0 或 YYYY-MM-DD
+    validations:
+      required: false
+  - type: textarea
+    id: note
+    attributes:
+      label: 说明
+      description: 适用范围、使用注意事项等
+      render: markdown
+    validations:
+      required: false
