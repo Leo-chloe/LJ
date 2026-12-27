@@ -1,0 +1,61 @@
+name: "📅 日程 / 会议纪要"
+description: "登记会议安排、议程、决议与跟进项"
+title: "[会议] "
+labels: ["module/meeting"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: 会议主题
+    validations:
+      required: true
+  - type: input
+    id: datetime
+    attributes:
+      label: 日期与时间
+      placeholder: YYYY-MM-DD HH:MM - HH:MM
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 地点 / 会议链接
+    validations:
+      required: false
+  - type: input
+    id: host
+    attributes:
+      label: 主持人
+    validations:
+      required: false
+  - type: input
+    id: attendees
+    attributes:
+      label: 参会人
+    validations:
+      required: false
+  - type: textarea
+    id: agenda
+    attributes:
+      label: 会议议程
+      render: markdown
+    validations:
+      required: false
+  - type: textarea
+    id: decisions
+    attributes:
+      label: 决议事项
+      description: 会后补充最终决定
+      render: markdown
+    validations:
+      required: false
+  - type: textarea
+    id: followups
+    attributes:
+      label: 待跟进任务
+      description: 建议每条拆成独立任务 Issue 并加 flag/followup
+      placeholder: |
+        - [ ] 事项 A（负责人 / 截止日期）
+        - [ ] 事项 B（负责人 / 截止日期）
+    validations:
+      required: false
