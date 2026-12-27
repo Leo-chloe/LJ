@@ -1,0 +1,63 @@
+name: "📢 公告 / 通知"
+description: "发布团队通知、制度变更与安排"
+title: "[公告] "
+labels: ["module/notice"]
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: 公告主题
+      placeholder: 例如：2027 年元旦放假安排
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 发布范围
+      options:
+        - 全员
+        - 部门内部
+        - 项目组
+        - 指定人员
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: 紧急程度
+      options:
+        - 普通
+        - 重要
+        - 紧急
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: 生效日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: input
+    id: expiry
+    attributes:
+      label: 失效 / 截止日期
+      placeholder: YYYY-MM-DD（长期有效可留空）
+    validations:
+      required: false
+  - type: textarea
+    id: content
+    attributes:
+      label: 公告正文
+      description: 写清生效时间、影响对象、需执行的动作与联系人
+      render: markdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 发布前确认
+      options:
+        - label: 已核对日期、范围与联系人信息
+          required: false
