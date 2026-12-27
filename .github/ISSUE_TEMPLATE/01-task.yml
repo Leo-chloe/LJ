@@ -1,0 +1,72 @@
+name: "📋 任务 / 待办"
+description: "分派工作、跟踪进度与验收标准"
+title: "[任务] "
+labels: ["module/task", "status/todo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后请在右侧 **Planning status** 中维护状态：Todo → In progress → In review → Done。
+  - type: input
+    id: summary
+    attributes:
+      label: 任务摘要
+      description: 一句话说清要做什么
+      placeholder: 例如：整理 Q4 部门费用明细
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: 负责人
+      placeholder: GitHub 用户名或姓名
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 优先级
+      options:
+        - P0 - 紧急
+        - P1 - 高
+        - P2 - 常规
+      default: 2
+    validations:
+      required: true
+  - type: input
+    id: due
+    attributes:
+      label: 截止日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属类别
+      options:
+        - 日常运营
+        - 项目推进
+        - 行政支持
+        - 会议跟进
+        - 其他
+    validations:
+      required: false
+  - type: textarea
+    id: detail
+    attributes:
+      label: 任务说明
+      description: 背景、范围与交付物
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 完成判定条件，便于验收
+      placeholder: |
+        - [ ] 输出 ...
+        - [ ] 同步给 ...
+    validations:
+      required: false
